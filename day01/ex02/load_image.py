@@ -1,15 +1,21 @@
 import numpy as np
 from PIL import Image
 
-def ft_load(path: str) -> list:
+
+def ft_load(path: str) -> np.array:
+    if not isinstance(path, str):
+        raise ValueError("path argument must be a string")
     image = Image.open(path)
     ar = np.array(image)
     print(f"The shape of image is: {ar.shape}")
-    return ar.tolist()
+    return ar
 
 
 def main():
-    ft_load("../landscape.jpg")
+    try:
+        print(ft_load("../landscape.jpg"))
+    except (OSError, TypeError, ValueError) as e:
+        print(f"Error: {e}")
 
 
 if __name__ == "__main__":
