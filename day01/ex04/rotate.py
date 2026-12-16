@@ -4,6 +4,7 @@ import numpy as np
 
 
 def ft_rotate(path: str):
+    """apply the transpose to the image"""
     image = ft_load(path)
     image = image[100:500, 450:850, 0:1]
     rows, cols = image.shape[:2]

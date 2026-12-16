@@ -3,6 +3,7 @@ import matplotlib.pyplot as plt
 
 
 def ft_zoom(path: str):
+    """zooming the image by slicing the wanted part"""
     image = ft_load(path)
     image = image[100:500, 450:850, 0:1]
     print(f"New shape after slicing: {image.shape}")

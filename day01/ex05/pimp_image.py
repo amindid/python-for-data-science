@@ -4,14 +4,17 @@ from typing import TypeAlias
 import matplotlib.pyplot as plt
 
 
-array: TypeAlias = np.array
+array: TypeAlias = np.ndarray
+
 
 def ft_invert(array) -> array:
+    """Apply the invert filter by reversing each pixel's color values."""
     inverted = 255 - array
     return inverted
 
 
 def ft_red(array) -> array:
+    """Apply the red filter by setting green and blue to zero."""
     red = array.copy()
     red[:, :, 1] = 0
     red[:, :, 2] = 0
@@ -19,6 +22,7 @@ def ft_red(array) -> array:
 
 
 def ft_green(array) -> array:
+    """Apply the geen filter by setting red and blue to zero."""
     green = array.copy()
     green[:, :, 0] = 0
     green[:, :, 2] = 0
@@ -26,6 +30,7 @@ def ft_green(array) -> array:
 
 
 def ft_blue(array) -> array:
+    """Apply the blue filter by setting red and green to zero."""
     blue = array.copy()
     blue[:, :, 0] = 0
     blue[:, :, 1] = 0
@@ -33,13 +38,17 @@ def ft_blue(array) -> array:
 
 
 def ft_grey(array) -> array:
-    grey = array[:, :, 1]
+    """Apply the grey filter by averaging the RGB channels."""
+    grey = array.copy()
+    grey[:, :, :] = array.sum(axis=2, keepdims=True) / 3
     return grey
 
 
 def main():
     try:
         array = ft_load("../landscape.jpg")
+        print(f"The shape of image is: {array.shape}")
+        print(array)
 
         plt.figure(figsize=(10, 9))
         plt.subplot(3, 2, 1, frameon=False, xticks=[], yticks=[])
@@ -63,9 +72,15 @@ def main():
         plt.title("blue")
 
         plt.subplot(3, 2, 6, frameon=False, xticks=[], yticks=[])
-        plt.imshow(ft_grey(array), cmap="gray")
+        plt.imshow(ft_grey(array))
         plt.title("grey")
-        
+
+        print(ft_invert.__doc__)
+        print(ft_red.__doc__)
+        print(ft_green.__doc__)
+        print(ft_blue.__doc__)
+        print(ft_grey.__doc__)
+
         plt.subplots_adjust(wspace=0.3, hspace=0.4)
         plt.show()
     except Exception as e:
