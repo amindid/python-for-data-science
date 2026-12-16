@@ -8,4 +8,5 @@ def ft_load(path: str) -> np.array:
     image = Image.open(path)
     ar = np.array(image)
     print(f"The shape of image is: {ar.shape}")
+    print(ar)
     return ar

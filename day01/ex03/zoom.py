@@ -1,9 +1,14 @@
 from load_image import ft_load
-import numpy as np
+import matplotlib.pyplot as plt
 
 
 def ft_zoom(path: str):
     image = ft_load(path)
+    image = image[100:500, 450:850, 0:1]
+    print(f"New shape after slicing: {image.shape}")
+    print(image)
+    plt.imshow(image, cmap="gray")
+    plt.show()
 
 
 def main():
